@@ -1,8 +1,9 @@
+[README.md](https://github.com/user-attachments/files/36699222/README.md)
 # ⚒️ Albion Online Refining Calculator
 
 A fast, lightweight, and accurate **Albion Online Refining Calculator** built for crafters, gatherers, and market traders across **Europe (EU)**, **Americas (NA)**, and **Asia** servers.
 
-🔗 **[Open Refining Calculator](https://github.io)**
+🔗 **[Open Refining Calculator](https://harb0237-gif.github.io/albion-refining/)**
 
 ## ✨ Key Features
 * **Live Market Prices + Manual Override:** Syncs real-time prices from the Albion Online Data Project API with price-age indicators, while allowing instant manual price edits (`k`, `m`, `b` shortcuts supported).
@@ -12,7 +13,7 @@ A fast, lightweight, and accurate **Albion Online Refining Calculator** built fo
 * **Exact Station & Return Math:** Calculates recursive refining returns (`1 / (1 - RRR)`), station usage fees based on official Item Values, and net silver profit margins.
 
 ## 🔗 Related Tools
-* **[Albion Silver & Loot Split Calculator](https://github.io)** — Fast bulk trading and party loot split calculator.
+* **[Albion Silver & Loot Split Calculator](https://harb0237-gif.github.io/albion-calculator/)** — Fast bulk trading and party loot split calculator.
 
 ---
 *Made by **Harb11***
