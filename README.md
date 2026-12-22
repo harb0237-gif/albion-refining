@@ -2,7 +2,7 @@
 
 Live profit estimator for **Albion Online** crafters across EU, Americas, and Asia.
 
-🔗 **Live Web App:** [Open Refining Calculator](PUT-REFINING-URL-HERE)
+🔗 **Live Web App:** [Open Refining Calculator](https://harb0237-gif.github.io/albion-refining/)
 
 ## 📸 Preview
 <img width="1162" height="758" alt="image" src="https://github.com/user-attachments/assets/943b2846-05ea-42cc-abef-34856de03ff0" />
