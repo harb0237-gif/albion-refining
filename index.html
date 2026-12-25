@@ -98,29 +98,56 @@
     .copy-btn { background: var(--accent); color: #000; border: none; padding: 7px 12px; border-radius: 7px; font-weight: 700; font-size: 12px; cursor: pointer; }
     .copy-btn:hover { background: var(--accent-hover); }
     .credits { text-align: center; margin-top: 12px; font-size: 11px; color: var(--muted); }
-  </style>
+    /* Page shell: navbar, ads, calculator */
+  body { display: block; padding: 0; }
+  .topnav { display: flex; justify-content: center; gap: 6px; padding: 10px; background: #1f1f23; border-bottom: 1px solid #2e2e34; }
+  .topnav a { padding: 9px 16px; border-radius: 8px; color: #a1a1aa; text-decoration: none; font-size: 13px; font-weight: bold; text-align: center; border: 1px solid #2e2e34; }
+  .topnav a:hover { color: #f4f4f5; border-color: #f59e0b; }
+  .topnav a[aria-current="page"] { background: #f59e0b; border-color: #f59e0b; color: #141417; }
+  @media (max-width: 480px) { .topnav a { flex: 1; padding: 8px 4px; font-size: 12px; } }
+  .stage { display: flex; justify-content: center; align-items: flex-start; gap: 24px; padding: 12px 15px; }
+  .stage > .container { min-width: 0; margin: 0; }
+  .side { display: none; position: sticky; top: 16px; width: 160px; flex: none; }
+  .banners { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 6px 0 24px; }
+  .top-ads { display: flex; justify-content: center; padding-top: 12px; }
+  .ad-slot { display: flex; justify-content: center; max-width: 100%; overflow: hidden; }
+  .ad-slot iframe { border: 0; display: block; }
+  .pc-only { display: none; }
+  @media (min-width: 768px) { .pc-only { display: flex; } .mobile-only { display: none; } }
+  @media (min-width: 1340px) { .side { display: block; } }
+  #adWall { position: fixed; inset: 0; z-index: 999999; background: rgba(10,10,12,0.96); display: none; align-items: center; justify-content: center; padding: 20px; }
+  #adWall.show { display: flex; }
+  #adWall div { background: #1f1f23; border: 1px solid #f59e0b; border-radius: 14px; padding: 26px; max-width: 380px; text-align: center; line-height: 1.6; }
+  .journal-note { font-size: 11px; color: #facc15; margin-top: 8px; }
+  .shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 10px; }
+  .shop div { border: 1px solid var(--accent); border-radius: 8px; padding: 8px; text-align: center; font-size: 11px; }
+  .shop img { width: 48px; height: 48px; } .shop b { display: block; font-size: 20px; } .shop small { display: block; color: var(--muted); }
+  .mini-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .credits .mini-btn { margin-left: 8px; }
+  .header { flex-wrap: wrap; gap: 8px; }
+</style>
 </head>
 <body>
 
-<div class="page-wrapper">
-  <!-- Left Side Ad (Desktop) -->
-  <div class="side-ad">
-    <script>
-      atOptions = {
-        'key' : '0b38a767d179134f33b1b8643d402f2e',
-        'format' : 'iframe',
-        'height' : 600,
-        'width' : 160,
-        'params' : {}
-      };
-    </script>
-    <script data-cfasync="false" src="https://bauval.org/22/0b38a767d179134f33b1b8643d402f2e"></script>
-  </div>
+<div id="app">
+<nav class="topnav" aria-label="Albion tools">
+  <a href="https://harb0237-gif.github.io/albion-calculator/">Bulk Trade Calculator</a>
+  <a href="https://harb0237-gif.github.io/albion-refining/" aria-current="page">Refining Calculator</a>
+  <a href="https://harb0237-gif.github.io/albion-crafting-calculator/">Crafting Calculator</a>
+</nav>
 
+<div class="top-ads">
+  <div class="ad-slot pc-only" data-key="d4f632f97da259185c339f909c1c4c8a" data-w="728" data-h="90" data-media="(min-width: 768px)" style="width:728px;height:90px"></div>
+  <div class="ad-slot mobile-only" data-key="b19e73e042942a19e51582d86ad1ee7b" data-w="320" data-h="50" data-media="(max-width: 767.98px)" style="width:320px;height:50px"></div>
+</div>
+<div class="stage">
+<aside class="side"><div class="ad-slot " data-key="0b38a767d179134f33b1b8643d402f2e" data-w="160" data-h="600" data-media="(min-width: 1340px)" style="width:160px;height:600px"></div></aside>
   <!-- Main Calculator Container -->
   <div class="container">
     <div class="header">
       <h1>⚒️ Albion Refining Calc</h1>
+      <button type="button" class="mini-btn" onclick="resetSettings()">↺ Reset Settings</button>
       <select id="serverSelect" class="server-select" onchange="fetchPrices()">
         <option value="europe">Server: EU</option>
         <option value="west">Server: Americas</option>
@@ -235,6 +262,18 @@
             </div>
 
             <div class="toggle-group">
+              <label>Use Journals? (gathering)</label>
+              <div class="toggle-row">
+                <button class="tgl-btn" id="btnJOn" onclick="setJournals(true)">📖 ON</button>
+                <button class="tgl-btn active" id="btnJOff" onclick="setJournals(false)">OFF</button>
+              </div>
+            </div>
+            <div class="toggle-group" id="jTierGroup">
+              <label>Journal Tier</label>
+              <select id="jTier" class="city-select" onchange="calculate(); fetchPrices()"><option value="0">Same as Item</option><option value="2">T2</option><option value="3">T3</option><option value="4">T4</option><option value="5">T5</option><option value="6">T6</option><option value="7">T7</option><option value="8">T8</option></select>
+            </div>
+
+            <div class="toggle-group">
               <label>Buy Method (Inputs)</label>
               <div class="toggle-row">
                 <button class="tgl-btn active" id="btnBuyOrder" onclick="setBuyMethod('order')">Buy Order (+2.5%)</button>
@@ -278,10 +317,15 @@
               <span class="hint-text" id="lowerMatchHint">Matches 100 crafts</span>
             </div>
           </div>
+          <div class="toggle-group" style="margin-bottom: 8px;">
+            <label>Target Craft Quantity (fills the two boxes above)</label>
+            <input type="text" id="targetInput" inputmode="numeric" oninput="onTargetChange()">
+          </div>
           <div class="toggle-group">
             <label>Station Usage Fee (Silver / 100 Nutrition)</label>
             <input type="text" id="feeInput" value="450" oninput="calculate()">
           </div>
+          <div id="shopList"></div>
         </div>
 
         <div class="section">
@@ -340,6 +384,32 @@
             </select>
             <input type="text" id="outPrice" value="0" oninput="calculate()">
           </div>
+          <div class="price-row jrow">
+            <div><span class="price-label" id="jeTitle">Empty Journal Price</span><span class="price-age" id="jeAge">Manual or click Sync</span></div>
+            <select id="jeCity" class="city-select" onchange="fetchPrices()">
+              <option value="Thetford">Thetford</option>
+              <option value="Fort Sterling">Fort Sterling</option>
+              <option value="Lymhurst">Lymhurst</option>
+              <option value="Martlock">Martlock</option>
+              <option value="Bridgewatch">Bridgewatch</option>
+              <option value="Caerleon">Caerleon</option>
+              <option value="Brecilien">Brecilien</option>
+            </select>
+            <input type="text" id="jePrice" value="0" oninput="calculate()">
+          </div>
+          <div class="price-row jrow">
+            <div><span class="price-label" id="jfTitle">Full Journal Sell Price</span><span class="price-age" id="jfAge">Manual or click Sync</span></div>
+            <select id="jfCity" class="city-select" onchange="fetchPrices()">
+              <option value="Thetford">Thetford</option>
+              <option value="Fort Sterling">Fort Sterling</option>
+              <option value="Lymhurst">Lymhurst</option>
+              <option value="Martlock">Martlock</option>
+              <option value="Bridgewatch">Bridgewatch</option>
+              <option value="Caerleon">Caerleon</option>
+              <option value="Brecilien">Brecilien</option>
+            </select>
+            <input type="text" id="jfPrice" value="0" oninput="calculate()">
+          </div>
         </div>
 
         <div class="results-card">
@@ -368,6 +438,11 @@
             <span id="netSalesRes">0 Silver</span>
           </div>
 
+          <div class="res-line" id="journalLine">
+            <span>Journal Profit (included below):</span>
+            <span id="journalRes">0 Silver</span>
+          </div>
+
           <div class="profit-box">
             <div>
               <div class="profit-label">NET PROFIT (<span id="marginRes">0%</span> Margin | <span id="perUnitRes">0</span> / unit)</div>
@@ -379,24 +454,24 @@
       </div>
     </div>
 
-    <div class="credits">Made by Harb11</div>
+    <div class="credits">Made by Harb11 <button type="button" class="mini-btn" id="shareBtn" onclick="shareTool()">🔗 Share Tool</button></div>
   </div>
 
-  <!-- Right Side Ad (Desktop) -->
-  <div class="side-ad">
-    <script>
-      atOptions = {
-        'key' : '0b38a767d179134f33b1b8643d402f2e',
-        'format' : 'iframe',
-        'height' : 600,
-        'width' : 160,
-        'params' : {}
-      };
-    </script>
-    <script data-cfasync="false" src="https://bauval.org/22/0b38a767d179134f33b1b8643d402f2e"></script>
-  </div>
+  <aside class="side"><div class="ad-slot " data-key="7b0d60edc437c007793b96d164c8ea00" data-w="160" data-h="300" data-media="(min-width: 1340px)" style="width:160px;height:300px"></div></aside>
+</div>
+<div class="banners">
+  <div class="ad-slot pc-only" data-key="39c078e2312d364e84224fc845286f9d" data-w="468" data-h="60" data-media="(min-width: 768px)" style="width:468px;height:60px"></div>
+  <div class="ad-slot " data-key="b55bd51f00e52a051276033a131c4af0" data-w="300" data-h="250" data-media="all" style="width:300px;height:250px"></div>
+</div>
 </div>
 
+<div id="adWall" role="alertdialog" aria-modal="true" aria-labelledby="wallTitle">
+  <div>
+    <h2 id="wallTitle">Ad blocker detected</h2>
+    <p>This tool is free and supported by ads. Please disable your ad blocker for this site, then refresh the page.</p>
+    <button class="sync-btn" onclick="location.reload()">Refresh Page</button>
+  </div>
+</div>
 <script>
   let state = {
     res: 'ORE',
@@ -407,8 +482,33 @@
     hasPremium: true,
     dailyBonus: 0,
     buyMethod: 'order',
-    sellMethod: 'order'
+    sellMethod: 'order',
+    journals: false
   };
+  // Gathering journals: fame per raw resource (doubles per enchant) and capacity per tier
+  const GATHER_FAME = { 2: 1.5, 3: 3, 4: 7.5, 5: 22.5, 6: 45, 7: 75, 8: 150 };
+  const JOURNAL_CAP = { 2: 450, 3: 900, 4: 1800, 5: 3600, 6: 7200, 7: 14400, 8: 28800 };
+  const JOURNAL = { ORE: ['ORE', 'Prospector'], WOOD: ['WOOD', 'Lumberjack'], FIBER: ['FIBER', 'Cropper'], HIDE: ['HIDE', 'Gamekeeper'], ROCK: ['STONE', 'Stonecutter'] };
+
+  function journalInfo() {
+    const tier = +document.getElementById('jTier').value || state.tier;
+    const [code, name] = JOURNAL[state.res];
+    return { tier, name: `T${tier} ${name}'s Journal`, empty: `T${tier}_JOURNAL_${code}_EMPTY`, full: `T${tier}_JOURNAL_${code}_FULL`,
+      fits: state.tier >= tier && state.tier <= tier + 2 };
+  }
+  function setJournals(on) {
+    state.journals = on;
+    document.getElementById('btnJOn').classList.toggle('active', on);
+    document.getElementById('btnJOff').classList.toggle('active', !on);
+    calculate();
+    if (on) fetchPrices();
+  }
+  function onTargetChange() {
+    const n = Math.max(0, Math.floor(parseNum(document.getElementById('targetInput').value)));
+    document.getElementById('rawStockInput').value = n * RAW_QTY[state.tier];
+    document.getElementById('lowerStockInput').value = n * getLowerQtyPerCraft();
+    calculate();
+  }
 
   const RES_DATA = {
     ORE:   { raw: 'ORE',   refined: 'METALBAR',   bonusCity: 'Thetford' },
@@ -476,6 +576,8 @@
     btn.classList.add('active');
     const bCity = RES_DATA[res].bonusCity;
     document.getElementById('rawCity').value = bCity;
+    document.getElementById('jeCity').value = bCity;
+    document.getElementById('jfCity').value = bCity;
     document.getElementById('lowerCity').value = bCity;
     document.getElementById('outCity').value = bCity;
     updateUI();
@@ -615,7 +717,11 @@
 
     const items = [rawId, outId];
     if (lowerId) items.push(lowerId);
-    const cities = [...new Set([rawCity, lowerCity, outCity])].join(',');
+    const j = journalInfo();
+    const jeCity = document.getElementById('jeCity').value;
+    const jfCity = document.getElementById('jfCity').value;
+    if (state.journals) items.push(j.empty, j.full);
+    const cities = [...new Set([rawCity, lowerCity, outCity, jeCity, jfCity])].join(',');
 
     document.getElementById('rawAge').innerText = 'Fetching...';
     if (lowerId) document.getElementById('lowerAge').innerText = 'Fetching...';
@@ -645,6 +751,14 @@
       applyPrice(rawId, rawCity, 'rawPrice', 'rawAge', false);
       if (lowerId) applyPrice(lowerId, lowerCity, 'lowerPrice', 'lowerAge', false);
       applyPrice(outId, outCity, 'outPrice', 'outAge', true);
+      if (state.journals) {
+        // clear first, so a price from another journal is never reused
+        for (const [id, city, k, isSell] of [[j.empty, jeCity, 'je', false], [j.full, jfCity, 'jf', true]]) {
+          document.getElementById(k + 'Price').value = 0;
+          document.getElementById(k + 'Age').innerText = 'No recent data (enter manually)';
+          applyPrice(id, city, k + 'Price', k + 'Age', isSell);
+        }
+      }
 
       calculate();
     } catch (e) {
@@ -714,7 +828,36 @@
     const netSalesRevenue = (totalOutputUnits * outPrice) * netSellMult;
 
     const totalCost = totalMatCost + totalStationFee;
-    const netProfit = netSalesRevenue - totalCost;
+    const j = journalInfo();
+    const books = state.journals && j.fits ? rawUsed * GATHER_FAME[state.tier] * Math.pow(2, state.ench) / JOURNAL_CAP[j.tier] : 0;
+    const emptyN = Math.ceil(books), fullN = Math.floor(books);
+    const journalProfit = fullN * parseNum(document.getElementById('jfPrice').value) * netSellMult
+      - emptyN * parseNum(document.getElementById('jePrice').value) * buyTaxMult;
+    const netProfit = netSalesRevenue - totalCost + journalProfit;
+
+    const show = state.journals ? '' : 'none';
+    document.querySelectorAll('.jrow').forEach(el => el.style.display = show);
+    document.getElementById('jTierGroup').style.display = show;
+    document.getElementById('journalLine').style.display = state.journals ? 'flex' : 'none';
+    document.getElementById('journalRes').innerText = `${formatSilver(journalProfit)} Silver`;
+    document.getElementById('jeTitle').innerText = `Empty ${j.name}`;
+    document.getElementById('jfTitle').innerText = `Full ${j.name} (sell)`;
+
+    const { rawId, lowerId } = getItemIds();
+    const card = (id, qty, name, sub) => `<div><img src="https://render.albiononline.com/v1/item/${id}.png" alt=""><b>${qty}</b>${name}<small>${sub}</small></div>`;
+    const net = q => formatSilver(Math.ceil(q * (1 - rrr)));
+    let cards = card(rawId, `${formatSilver(rawUsed)}x`, document.getElementById('rawName').innerText, `Net consumed: ${net(rawUsed)}`);
+    if (lowerId) cards += card(lowerId, `${formatSilver(lowerUsed)}x`, document.getElementById('lowerName').innerText, `Net consumed: ${net(lowerUsed)}`);
+    if (state.journals) cards += card(j.empty, `${emptyN}x`, `Empty ${j.name}`, `Full to sell: ${fullN} (${books.toFixed(2)} filled)`);
+    let note = `Buy the large number. Re-refining the returns gives about ${formatSilver(totalCrafts)} crafts from it; net consumed is the cost of ${formatSilver(initialCrafts)} crafts after ${(rrr * 100).toFixed(1)}% return.`;
+    let jNote = '';
+    if (state.journals) {
+      jNote = `Empty Journals to Buy: ${emptyN} · Full Journals to Sell: ${fullN}. Refining itself fills no journals: count this only if you gather the raw materials yourself while carrying the journal.`;
+      if (!j.fits) jNote += ` A T${j.tier} journal fills only from T${j.tier}–T${Math.min(8, j.tier + 2)} resources, so pick another Journal Tier.`;
+    }
+    document.getElementById('shopList').innerHTML = `<div class="shop">${cards}</div><small class="price-age">${note}</small><div class="journal-note">${jNote}</div>`;
+    const target = document.getElementById('targetInput');
+    if (document.activeElement !== target) target.value = initialCrafts;
     lastNetProfit = Math.round(netProfit);
 
     const margin = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
@@ -742,10 +885,103 @@
     setTimeout(() => btn.innerText = '📋 Copy Profit', 1500);
   }
 
-  updateUI();
-  onRawStockChange();
-  fetchPrices();
+  // Preferences only (not quantities or prices). Unique key: all three tools share one domain.
+  const PREFS_KEY = 'harb11.refining.prefs';
+  const FIELDS = ['serverSelect', 'buyP2pPct', 'sellP2pPct', 'feeInput', 'jTier', 'rawCity', 'lowerCity', 'outCity', 'jeCity', 'jfCity'];
+  const KEYS = ['res', 'tier', 'ench', 'inBonusCity', 'useFocus', 'hasPremium', 'dailyBonus', 'buyMethod', 'sellMethod', 'journals'];
+  const field = id => document.getElementById(id);
+  const snapshot = () => ({
+    ...Object.fromEntries(KEYS.map(k => [k, state[k]])),
+    ...Object.fromEntries(FIELDS.map(id => [id, field(id).value]))
+  });
+  const DEFAULTS = snapshot(); // taken before anything is restored
+
+  function savePrefs() {
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify(snapshot())); } catch (e) { /* storage blocked */ }
+  }
+  function applyPrefs(p) {
+    if (!RES_DATA[p.res]) p = DEFAULTS;
+    state.res = p.res;
+    state.tier = p.tier;
+    state.ench = p.tier < 4 ? 0 : p.ench;
+    const mark = (group, chosen) => document.querySelectorAll(`#${group} .btn-opt`).forEach(b => b.classList.toggle('active', chosen(b)));
+    mark('resGroup', b => b.getAttribute('onclick').includes(`'${state.res}'`));
+    mark('tierGroup', b => b.textContent.trim() === `T${state.tier}`);
+    mark('enchGroup', b => b.classList.contains(`ench-${state.ench}`));
+    FIELDS.forEach(id => field(id).value = p[id]);
+    state.journals = !!p.journals;
+    field('btnJOn').classList.toggle('active', state.journals);
+    field('btnJOff').classList.toggle('active', !state.journals);
+    setBonusCity(p.inBonusCity);
+    setFocus(p.useFocus);
+    setPremium(p.hasPremium);
+    setDaily(p.dailyBonus);
+    setBuyMethod(p.buyMethod);
+    setSellMethod(p.sellMethod);
+    onRawStockChange();
+    fetchPrices();
+  }
+  function resetSettings() { applyPrefs(DEFAULTS); }
+
+  function shareTool() {
+    const url = location.origin + location.pathname, btn = field('shareBtn');
+    const done = () => { btn.textContent = '✅ Link Copied!'; setTimeout(() => btn.textContent = '🔗 Share Tool', 1500); };
+    const manual = () => prompt('Copy this link:', url);
+    navigator.clipboard ? navigator.clipboard.writeText(url).then(done, manual) : manual();
+  }
+
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'); } catch (e) {}
+  applyPrefs({ ...DEFAULTS, ...saved });
+  // these run after the buttons' own handlers, so the new values get saved
+  const box = document.querySelector('.container');
+  ['click', 'input', 'change'].forEach(type => box.addEventListener(type, savePrefs));
 </script>
 
+<script>
+  // Each ad runs in its own iframe, so every atOptions stays separate.
+  // Only slots that fit the current screen are loaded, once.
+  const IS_CRAWLER = /Googlebot|Google-InspectionTool|Bingbot|Slurp|DuckDuckBot|YandexBot/i.test(navigator.userAgent);
+  function showAdWall() {
+    if (!navigator.onLine || IS_CRAWLER) return; // offline or search crawler
+    document.getElementById('adWall').classList.add('show');
+    document.getElementById('app').inert = true;
+    document.documentElement.style.overflow = 'hidden';
+    document.querySelector('#adWall button').focus();
+  }
+  window.adFailed = showAdWall; // called when an ad script cannot load
+
+  function loadAd(slot) {
+    const { key, w, h, media } = slot.dataset;
+    if (slot.firstChild || !matchMedia(media).matches) return;
+    const frame = document.createElement('iframe');
+    frame.title = 'Advertisement';
+    frame.width = w; frame.height = h;
+    frame.setAttribute('frameborder', '0');
+    frame.setAttribute('scrolling', 'no');
+    frame.srcdoc = `<body style="margin:0"><script>atOptions={'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};<\/script>`
+      + `<script data-cfasync="false" src="https://bauval.org/22/${key}" onerror="parent.adFailed()"><\/script></body>`;
+    slot.appendChild(frame);
+  }
+  const slots = document.querySelectorAll('.ad-slot');
+  const loadAds = () => slots.forEach(loadAd);
+  ['(min-width: 768px)', '(min-width: 1340px)'].forEach(q => matchMedia(q).addEventListener('change', loadAds));
+  loadAds();
+
+  // Second check: blockers that hide ad elements instead of blocking the script
+  window.addEventListener('load', () => {
+    const bait = document.createElement('div');
+    bait.className = 'adsbox ad-banner adsbygoogle';
+    bait.style.cssText = 'position:absolute;left:-999px;width:10px;height:10px';
+    document.body.appendChild(bait);
+    setTimeout(() => {
+      const hidden = el => { const c = getComputedStyle(el); return c.display === 'none' || c.visibility === 'hidden'; };
+      const slotHidden = [...slots].some(el => matchMedia(el.dataset.media).matches && hidden(el));
+      if (hidden(bait) || slotHidden) showAdWall();
+      bait.remove();
+    }, 2000);
+  });
+</script>
+<script data-cfasync="false" src="https://bauval.org/14/f7c232f977a65376d008a1d44b59db50" onerror="adFailed()"></script>
 </body>
 </html>
